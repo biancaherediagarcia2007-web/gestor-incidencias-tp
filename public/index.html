@@ -1,1 +1,115 @@
-<!doctype html><title>x</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Incidencias</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <nav class="indigo darken-3">
+    <div class="nav-wrapper container">
+      <span class="brand-logo" style="font-size:1.4rem"><i class="material-icons left">build</i>Gestor de Incidencias</span>
+      <ul class="right" id="nav-usuario" hidden>
+        <li><span id="nav-nombre"></span> <span class="badge-rol" id="nav-rol"></span></li>
+        <li><a href="#" id="btn-salir"><i class="material-icons left">exit_to_app</i>Salir</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ===== Acceso ===== -->
+    <section id="vista-auth" class="row">
+      <div class="col s12 m8 offset-m2 l6 offset-l3">
+        <div class="card"><div class="card-content">
+          <ul class="switch-tabs">
+            <li><a href="#" id="tab-login" class="activo">Iniciar sesión</a></li>
+            <li><a href="#" id="tab-registro">Registrarme</a></li>
+          </ul>
+
+          <form id="form-login" novalidate>
+            <div class="input-field"><input id="login-email" type="email" autocomplete="username"><label for="login-email">Email</label><span class="helper-text red-text" data-error="email"></span></div>
+            <div class="input-field"><input id="login-password" type="password" autocomplete="current-password"><label for="login-password">Contraseña</label><span class="helper-text red-text" data-error="password"></span></div>
+            <p class="red-text" id="login-error"></p>
+            <button class="btn indigo darken-3 full" type="submit">Entrar</button>
+          </form>
+
+          <form id="form-registro" novalidate hidden>
+            <div class="input-field"><input id="reg-nombre" type="text" autocomplete="name"><label for="reg-nombre">Nombre y apellido</label><span class="helper-text red-text" data-error="nombre"></span></div>
+            <div class="input-field"><input id="reg-email" type="email" autocomplete="username"><label for="reg-email">Email</label><span class="helper-text red-text" data-error="email"></span></div>
+            <div class="input-field"><input id="reg-password" type="password" autocomplete="new-password"><label for="reg-password">Contraseña (mín. 8, con letras y números)</label><span class="helper-text red-text" data-error="password"></span></div>
+            <p class="red-text" id="registro-error"></p>
+            <button class="btn indigo darken-3 full" type="submit">Crear cuenta de empleado</button>
+          </form>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===== Aplicación ===== -->
+    <section id="vista-app" hidden>
+      <!-- Panel de estadísticas (solo administrador) -->
+      <div id="panel-stats" hidden>
+        <h5>Estadísticas</h5>
+        <div class="row">
+          <div class="col s12 m4"><div class="card stat"><div class="card-content center">
+            <div class="stat-num" id="stat-total">0</div><div>Incidencias totales</div>
+            <div class="stat-num green-text text-darken-2" id="stat-pct">0%</div><div>Resueltas</div>
+          </div></div></div>
+          <div class="col s12 m4"><div class="card stat"><div class="card-content"><span class="card-title">Por estado</span><div id="stat-estado"></div></div></div></div>
+          <div class="col s12 m4"><div class="card stat"><div class="card-content"><span class="card-title">Por prioridad</span><div id="stat-prioridad"></div></div></div></div>
+        </div>
+      </div>
+
+      <div class="row valign-wrapper" style="margin-bottom:0">
+        <div class="col s8"><h5 id="titulo-lista">Mis incidencias</h5></div>
+        <div class="col s4 right-align"><button class="btn green darken-1" id="btn-nueva" hidden><i class="material-icons left">add</i>Nueva incidencia</button></div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="card"><div class="card-content"><div class="row" style="margin-bottom:0">
+        <div class="input-field col s12 m3"><input id="f-q" type="search"><label for="f-q">Buscar en título o descripción</label></div>
+        <div class="col s12 m3"><label>Categoría</label><select id="f-categoria" class="browser-default"></select></div>
+        <div class="col s12 m2"><label>Prioridad</label><select id="f-prioridad" class="browser-default"></select></div>
+        <div class="col s12 m2"><label>Estado</label><select id="f-estado" class="browser-default"></select></div>
+        <div class="col s12 m2"><button class="btn-flat full" id="btn-limpiar" style="margin-top:1.5rem">Limpiar</button></div>
+      </div></div></div>
+
+      <div class="card"><div class="card-content tabla-wrap">
+        <table class="highlight">
+          <thead><tr><th>#</th><th>Título</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Fecha</th><th id="th-creador">Reportó</th><th>Asignada a</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p id="sin-resultados" class="grey-text center" hidden>No hay incidencias para mostrar.</p>
+      </div></div>
+    </section>
+  </main>
+
+  <!-- Modal: crear / editar (empleado) -->
+  <div id="modal-form" class="modal">
+    <form id="form-incidencia" novalidate>
+      <div class="modal-content">
+        <h5 id="modal-form-titulo">Nueva incidencia</h5>
+        <div class="input-field"><input id="i-titulo" type="text" maxlength="100"><label for="i-titulo" class="active">Título (5 a 100 caracteres)</label><span class="helper-text red-text" data-error="titulo"></span></div>
+        <div class="input-field"><textarea id="i-descripcion" class="materialize-textarea" maxlength="1000"></textarea><label for="i-descripcion" class="active">Descripción (10 a 1000 caracteres)</label><span class="helper-text red-text" data-error="descripcion"></span></div>
+        <div class="row">
+          <div class="col s12 m6"><label>Categoría</label><select id="i-categoria" class="browser-default"></select><span class="helper-text red-text" data-error="categoria"></span></div>
+          <div class="col s12 m6"><label>Prioridad</label><select id="i-prioridad" class="browser-default"></select><span class="helper-text red-text" data-error="prioridad"></span></div>
+        </div>
+        <p class="red-text" id="form-error"></p>
+      </div>
+      <div class="modal-footer"><button type="button" class="modal-close btn-flat">Cancelar</button><button type="submit" class="btn indigo darken-3">Guardar</button></div>
+    </form>
+  </div>
+
+  <!-- Modal: detalle + historial (+ gestión del administrador) -->
+  <div id="modal-detalle" class="modal modal-fixed-footer">
+    <div class="modal-content" id="detalle-contenido"></div>
+    <div class="modal-footer"><button class="modal-close btn-flat">Cerrar</button></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

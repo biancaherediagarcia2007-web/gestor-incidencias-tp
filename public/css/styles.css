@@ -1,0 +1,21 @@
+body { background: #f4f5f9; }
+.full { width: 100%; }
+.badge-rol { background: rgba(255,255,255,.2); border-radius: 10px; padding: 2px 10px; font-size: .8rem; margin-right: 8px; }
+.switch-tabs { display: flex; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.switch-tabs a { color: #666; padding: 6px 12px; border-radius: 4px; display: block; }
+.switch-tabs a.activo { background: #e8eaf6; color: #283593; font-weight: 500; }
+.tabla-wrap { overflow-x: auto; }
+.chip-estado, .chip-prio { display: inline-block; border-radius: 12px; padding: 2px 10px; font-size: .8rem; color: #fff; white-space: nowrap; }
+.e-pendiente { background: #f9a825; } .e-en_proceso { background: #1e88e5; } .e-resuelta { background: #43a047; }
+.p-baja { background: #78909c; } .p-media { background: #fb8c00; } .p-alta { background: #e53935; }
+.stat-num { font-size: 2.4rem; font-weight: 600; line-height: 1.2; }
+.barra-fila { margin: 10px 0; font-size: .9rem; }
+.barra-fondo { background: #e0e0e0; border-radius: 6px; height: 10px; overflow: hidden; margin-top: 3px; }
+.barra { height: 100%; border-radius: 6px; transition: width .4s; }
+.historial { list-style: none; padding: 0; margin: 0; border-left: 3px solid #c5cae9; }
+.historial li { padding: 6px 0 6px 14px; font-size: .92rem; }
+.detalle-grid { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 12px 0; }
+.detalle-grid dt { color: #777; } .detalle-grid dd { margin: 0; }
+.descripcion { white-space: pre-wrap; background: #f5f5f5; padding: 10px; border-radius: 4px; }
+.helper-text { min-height: 0 !important; }
+select.browser-default { display: block; width: 100%; height: 2.4rem; }
