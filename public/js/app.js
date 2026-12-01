@@ -92,7 +92,7 @@ function mostrarVista() {
   $('#vista-auth').hidden = logueado;
   $('#vista-app').hidden = !logueado;
   $('#nav-usuario').hidden = !logueado;
-  if (!logueado) return;
+  if (!logueado) return cambiarTab(true); // al cerrar sesión se vuelve al formulario de login
 
   $('#nav-nombre').textContent = sesion.usuario.nombre;
   $('#nav-rol').textContent = esAdmin() ? 'Administrador' : 'Empleado';
